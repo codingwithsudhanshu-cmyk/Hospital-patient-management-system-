@@ -1,9 +1,139 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CareSuite HMS</title><link rel="stylesheet" href="/styles.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareSuite HMS</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
 <body>
-<div id="login" class="login-wrap"><form id="loginForm" class="login-card"><div class="logo">✚ Care<span>Suite</span></div><h1>Hospital sign in</h1><p>Sign in to manage your hospital workspace.</p><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">Sign in</button><div id="loginError" class="error"></div></form></div>
-<div id="app" hidden><header><div class="logo">✚ Care<span>Suite</span> HMS</div><div><span id="userName"></span> <button id="logout" class="quiet">Sign out</button></div></header>
-<div class="shell"><aside id="sidebar"><button data-page="dashboard" class="selected">Dashboard</button><button data-page="patients">Patients</button><button data-page="doctors">Doctors</button><button data-page="appointments">Appointments</button><button data-page="bills">Billing</button><button data-page="beds">Beds & rooms</button><button data-page="pharmacy">Pharmacy</button><button data-page="lab">Laboratory</button></aside>
-<main id="content"></main></div></div>
-<div id="dialog" class="overlay" hidden><form id="recordForm" class="dialog"><div class="dialog-title"><h2 id="dialogTitle">Add record</h2><button type="button" id="closeDialog" class="quiet">✕</button></div><div id="fields" class="fields"></div><div class="dialog-actions"><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary">Save</button></div><div id="formError" class="error"></div></form></div>
-<script src="/app.js"></script></body></html>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="logo">✚ Care<span>Suite</span></div>
+      <h1>Hospital sign in</h1>
+      <p>Sign in to manage your hospital workspace.</p>
+
+      <label>
+        Email
+        <input name="email" type="email" required autocomplete="username">
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+
+      <button class="primary">Sign in</button>
+      <div id="loginError" class="error"></div>
+    </form>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app" hidden>
+
+    <header>
+      <div class="logo">✚ Care<span>Suite</span> HMS</div>
+
+      <div class="header-actions">
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation"
+        >☰</button>
+
+        <span id="userName"></span>
+
+        <button id="logout" class="quiet" type="button">
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+
+      <!-- SIDEBAR -->
+      <aside id="sidebar">
+        <div class="sidebar-heading">WORKSPACE</div>
+
+        <button data-page="dashboard" class="selected">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </button>
+
+        <button data-page="patients">
+          <span class="nav-icon">♟</span>
+          <span>Patients</span>
+        </button>
+
+        <button data-page="doctors">
+          <span class="nav-icon">⚕</span>
+          <span>Doctors</span>
+        </button>
+
+        <button data-page="appointments">
+          <span class="nav-icon">▣</span>
+          <span>Appointments</span>
+        </button>
+
+        <button data-page="bills">
+          <span class="nav-icon">₹</span>
+          <span>Billing</span>
+        </button>
+
+        <button data-page="beds">
+          <span class="nav-icon">▤</span>
+          <span>Beds &amp; Rooms</span>
+        </button>
+
+        <button data-page="pharmacy">
+          <span class="nav-icon">✚</span>
+          <span>Pharmacy</span>
+        </button>
+
+        <button data-page="lab">
+          <span class="nav-icon">⚗</span>
+          <span>Laboratory</span>
+        </button>
+      <button data-page="employees">
+  <span class="nav-icon">♙</span>
+  <span>Employees</span>
+</button>
+      </aside>
+      <main id="content"></main>
+
+    </div>
+  </div>
+
+  <!-- ADD / EDIT DIALOG -->
+  <div id="dialog" class="overlay" hidden>
+    <form id="recordForm" class="dialog">
+
+      <div class="dialog-title">
+        <h2 id="dialogTitle">Add record</h2>
+
+        <button type="button" id="closeDialog" class="quiet">
+          ✕
+        </button>
+      </div>
+
+      <div id="fields" class="fields"></div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel" class="quiet">
+          Cancel
+        </button>
+
+        <button class="primary">Save</button>
+      </div>
+
+      <div id="formError" class="error"></div>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
